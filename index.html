@@ -35,8 +35,8 @@ section h2,section .sub,section li,section dl div,section .fin{opacity:0;transfo
 section.on :is(h2,.sub,li,dl div,.fin){opacity:1;transform:none}
 .on .sub{transition-delay:.1s}.on li,.on dl div{transition-delay:.2s}.on li+li,.on div+div{transition-delay:.32s}.on li+li+li,.on div+div+div{transition-delay:.44s}.on li+li+li+li{transition-delay:.56s}
 section .cerca,section .cerca b{color:var(--ink)}
-.halo{position:fixed;z-index:-1;left:0;top:0;width:500px;height:500px;pointer-events:none;background:radial-gradient(closest-side,#ffb84d22,transparent)}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.halo{position:fixed;z-index:-1;left:0;top:0;width:500px;height:500px;pointer-events:none;will-change:transform;background:radial-gradient(closest-side,#ffb84d22,transparent)}
+canvas{position:fixed;inset:0;width:100vw;height:100lvh;z-index:-1;pointer-events:none;background:transparent}
 @media (prefers-reduced-motion:reduce){section *{transition:none!important}}
 .adios{text-align:center;color:var(--soft);margin:.6rem 0;font-size:1.05rem;text-wrap:balance}
 section .adios{opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
@@ -65,14 +65,16 @@ body{isolation:auto;-webkit-tap-highlight-color:transparent}
 <div class="halo" aria-hidden="true"></div>
 <canvas aria-hidden="true"></canvas>
 <script>
-const lienzo=document.querySelector("canvas"),g=lienzo.getContext("2d"),halo=document.querySelector(".halo"),quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lienzo=document.querySelector("canvas"),g=lienzo.getContext("2d",{alpha:true}),halo=document.querySelector(".halo"),quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const brillo=document.createElement("canvas");brillo.width=brillo.height=64;
 const b=brillo.getContext("2d"),gr=b.createRadialGradient(32,32,0,32,32,32);
 gr.addColorStop(0,"rgba(255,235,190,1)");gr.addColorStop(.2,"rgba(255,200,110,.8)");gr.addColorStop(1,"rgba(255,184,77,0)");
 b.fillStyle=gr;b.fillRect(0,0,64,64);
-let w=0,h=0,ruta=[],textos=[],secciones=[],yd=0,antes=0;
-function medir(){
-  w=lienzo.clientWidth;h=lienzo.clientHeight;const d=Math.min(2,devicePixelRatio||1);
+let w=0,h=0,ultimoW=0,ruta=[],textos=[],secciones=[],yd=0,antes=0;
+function medir(forzar){
+  const nw=lienzo.clientWidth,nh=lienzo.clientHeight;
+  if(!forzar&&nw===ultimoW&&Math.abs(nh-h)<140)return;
+  ultimoW=nw;w=nw;h=nh;const d=Math.min(2,devicePixelRatio||1);
   lienzo.width=w*d;lienzo.height=h*d;g.setTransform(d,0,0,d,0,0);
   const r=document.querySelector("main").getBoundingClientRect(),izq=r.left+15,der=r.right-15;
   secciones=[...document.querySelectorAll("section")].map((e,i)=>({e,a:e.offsetTop,b:e.offsetTop+e.offsetHeight,x:i%2?der:izq}));
@@ -85,24 +87,24 @@ let previo=scrollY,vx=0,vy=0,fx=0,fy=0,suave=1,largo=null,chispas=[],px=0,py=0;
 const tramo=(i)=>Math.hypot(ruta[i][1]-ruta[i-1][1],ruta[i][0]-ruta[i-1][0]);
 function largoEn(v){let l=0;for(let i=1;i<ruta.length;i++){if(ruta[i][0]>=v)return l+tramo(i)*Math.max(0,(v-ruta[i-1][0])/(ruta[i][0]-ruta[i-1][0]||1));l+=tramo(i)}return l}
 function punto(l){for(let i=1;i<ruta.length;i++){const d=tramo(i);if(l<=d){const t=d?l/d:0,p=ruta[i-1],q=ruta[i];return[p[1]+(q[1]-p[1])*t,p[0]+(q[0]-p[0])*t]}l-=d}const f=ruta[ruta.length-1];return[f[1],f[0]]}
+const bloques=[...document.querySelectorAll("header,section")];
 function cuadro(ahora){
-  const k=Math.min(3,(ahora-antes)/16.7||1);antes=ahora;
-  const t=ahora/1000,bloques=[...document.querySelectorAll("header,section")];
+  const dt=antes?ahora-antes:16.7;
+  const k=Math.min(1.5,Math.max(.5,dt/16.7));
+  antes=ahora;
+  const t=ahora/1000,vh=innerHeight;
   const s0=bloques.reduce((m,e)=>Math.abs(e.getBoundingClientRect().top)<Math.abs(m.getBoundingClientRect().top)?e:m);
-  const caja=s0.getBoundingClientRect(),arriba=s0.firstElementChild.getBoundingClientRect().top-caja.top,abajo=caja.bottom-s0.lastElementChild.getBoundingClientRect().bottom;
-  const libre=Math.max(arriba,abajo);
   let mx=w/2+Math.sin(t*.8)*w*.3+Math.cos(t*2.1)*14,
-    my=h*.5+Math.cos(t*.8)*h*.13+Math.sin(t*1.7)*h*.04;
+    my=vh*.5+Math.cos(t*.8)*vh*.13+Math.sin(t*1.7)*vh*.04;
   const quietud=ahora-ultimo>6000,percha=s0.querySelector(".farol,.flor");
   if(ahora<hastaToque){mx=tx;my=ty}
   else if(quietud&&percha){const q=percha.getBoundingClientRect();mx=q.left+q.width/2;my=q.top-6}
   if(largo===null){largo=1;fx=mx;fy=my;px=fx;py=fy+scrollY}
-  const corrido=scrollY-previo;previo=scrollY;
-  fy=Math.max(h*.25,Math.min(h*.75,fy-corrido));
+  previo=scrollY;
   const roce=Math.pow(.9,k);
   vx=(vx+(mx-fx)*.0045*k)*roce;vy=(vy+(my-fy)*.0045*k)*roce;
   const vel=Math.hypot(vx,vy);
-  if(vel>7){vx*=7/vel;vy*=7/vel}
+  if(vel>6){vx*=6/vel;vy*=6/vel}
   const dx=vx*k,dy=vy*k;
   fx+=dx;fy+=dy;
   suave+=((Math.hypot(mx-fx,my-fy)>90?.35:.65)-suave)*.05;
@@ -111,6 +113,7 @@ function cuadro(ahora){
   g.clearRect(0,0,w,h);
   if(!quieto){
     for(const t of [.25,.5,.75,1])chispas.push({x:px+(x-px)*t,y:py+(v-py)*t,dx:(Math.random()-.5)*.6,dy:(Math.random()-.4)*.6,v:1});
+    if(chispas.length>120)chispas.splice(0,chispas.length-120);
     chispas=chispas.filter(c=>(c.v-=.03*k)>0);
     for(const c of chispas){c.x+=c.dx;c.y+=c.dy;g.fillStyle=`rgba(255,184,77,${c.v*.45*suave})`;g.beginPath();g.arc(c.x,c.y-scrollY,c.v*2.5,0,7);g.fill()}
     const posada=quietud&&ahora>=hastaToque&&Math.hypot(mx-x,my-y)<8;
@@ -123,7 +126,7 @@ function cuadro(ahora){
     document.body.classList.toggle("familia",casa);
     if(casa)for(let i=0;i<14;i++){
       const ang=t*(.25+(i%5)*.06)*(i%2?1:-1)+i*2.4,arr=i%2,
-        fxi=w/2+Math.cos(ang)*w*(.18+(i%4)*.09),fyi=(arr?h*.12:h*.88)+Math.sin(ang*1.7+i)*h*.07,al=Math.sin(t*26+i);
+        fxi=w/2+Math.cos(ang)*w*(.18+(i%4)*.09),fyi=(arr?vh*.12:vh*.88)+Math.sin(ang*1.7+i)*vh*.07,al=Math.sin(t*26+i);
       g.globalAlpha=.5;g.fillStyle=["#ffc4dc","#cfd8ff","#c8f2d4"][i%3];
       for(const l of [-1,1]){g.save();g.translate(fxi,fyi-2);g.rotate(l*(.9+al*.45));g.beginPath();g.ellipse(0,-7,3,7,0,0,7);g.fill();g.restore()}
       g.globalAlpha=.85;g.drawImage(bicho,fxi-15,fyi-15,30,30);
@@ -134,7 +137,7 @@ function cuadro(ahora){
   }
   px=x;py=v;
   textos.forEach(t=>{const c=Math.abs(t.y-yd)<55;if(c!==t.c){t.c=c;t.e.classList.toggle("cerca",c)}});
-  secciones.forEach(s=>{const c=s.a-scrollY<h*.65;if(c!==s.c){s.c=c;s.e.classList.toggle("on",c)}});
+  secciones.forEach(s=>{const c=s.a-scrollY<vh*.65;if(c!==s.c){s.c=c;s.e.classList.toggle("on",c)}});
   requestAnimationFrame(cuadro);
 }
 let ultimo=performance.now(),tx=0,ty=0,hastaToque=0;
@@ -144,8 +147,8 @@ let estallido=[],bx=0,by=0;
 addEventListener("pointerdown",e=>{bx=e.clientX;by=e.clientY});
 addEventListener("pointerup",e=>{if(Math.hypot(e.clientX-bx,e.clientY-by)>12)return;activo();tx=e.clientX;ty=e.clientY;hastaToque=ultimo+1600;
   for(let i=0;i<28;i++){const a=i*.45,f=2+(i%4);estallido.push({x:tx,y:ty,dx:Math.cos(a)*f,dy:Math.sin(a)*f,v:1,c:["#ffd58a","#ffc4dc","#cfd8ff"][i%3]})}});
-addEventListener("resize",medir);addEventListener("load",medir);document.fonts.ready.then(medir);
-medir();requestAnimationFrame(cuadro);
+addEventListener("resize",()=>medir(false));addEventListener("load",()=>medir(true));document.fonts.ready.then(()=>medir(true));
+medir(true);requestAnimationFrame(cuadro);
 </script>
 </body>
 </html>
