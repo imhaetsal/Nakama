@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guía del jardín edición manga | Nakama</title>
-<meta name="claude:search" content="Guía de bienvenida de Nakama, Jardín de Historias, un servidor de Discord de manga y anime en español. Explica las reglas, los canales y los niveles, con un estilo nocturno de jardín.">
+<title>Nakama · La luz del norte</title>
+<meta name="claude:search" content="Guía de bienvenida de Nakama, un servidor de Discord de manga y anime en español. Explica las reglas, los canales y los niveles, con un estilo de viaje mágico, con una luciérnaga y flores azules.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:#eef0fa;--bg2:#dfe0f4;--ink:#27264a;--soft:#55537c;--line:#27264a1f;--glow:#8a5a1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -18,7 +18,7 @@ header{text-align:center}
 h1,h2,dt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 h1{font-size:2.9rem;line-height:1.05;margin:1rem 0;text-wrap:balance}
 h2{font-size:2.2rem;line-height:1.1;text-align:center;color:var(--glow);margin:.75rem 0 .5rem}
-.flor{font-size:3rem;color:var(--glow);text-shadow:0 0 30px #ffb84d}
+.flor{font-size:3rem;color:var(--glow);text-shadow:0 0 30px #7ff0dc}
 .sub,header p{text-align:center;color:var(--soft);margin:0 0 1rem;text-wrap:balance}
 .baja{margin-top:3rem;font:italic 1.15rem "Cormorant Garamond",serif}
 ol{list-style-position:inside;padding:0;margin:0}
@@ -30,12 +30,12 @@ dt{font-size:1.35rem;color:var(--ink)}
 dd{margin:0}
 .fin{text-align:center;margin-top:2rem;font:italic 1.2rem/1.8 "Cormorant Garamond",serif}
 .farol{display:block;align-self:center;width:18px;height:24px;border-radius:6px 6px 10px 10px;border-top:5px solid var(--glow);background:var(--line);transition:background .9s,box-shadow 1.2s}
-.on .farol{background:radial-gradient(circle at 50% 60%,#fff6df,#ffc366);box-shadow:0 0 24px 8px #ffb84d55,0 0 90px 40px #ffb84d22}
+.on .farol{background:radial-gradient(circle at 50% 60%,#effffb,#7ff0dc);box-shadow:0 0 24px 8px #7ff0dc55,0 0 90px 40px #7ff0dc22}
 section h2,section .sub,section li,section dl div,section .fin{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),color .5s}
 section.on :is(h2,.sub,li,dl div,.fin){opacity:1;transform:none}
 .on .sub{transition-delay:.1s}.on li,.on dl div{transition-delay:.2s}.on li+li,.on div+div{transition-delay:.32s}.on li+li+li,.on div+div+div{transition-delay:.44s}.on li+li+li+li{transition-delay:.56s}
 section .cerca,section .cerca b{color:var(--ink)}
-.halo{position:fixed;z-index:-1;left:0;top:0;width:500px;height:500px;pointer-events:none;background:radial-gradient(closest-side,#ffb84d22,transparent)}
+.halo{position:fixed;z-index:-1;left:0;top:0;width:500px;height:500px;pointer-events:none;background:radial-gradient(closest-side,#7ff0dc22,transparent)}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media (prefers-reduced-motion:reduce){section *{transition:none!important}}
 .adios{text-align:center;color:var(--soft);margin:.6rem 0;font-size:1.05rem;text-wrap:balance}
@@ -45,22 +45,23 @@ header{position:relative;overflow:hidden}
 .petalo{position:absolute;top:-20px;width:11px;height:15px;border-radius:100% 0 100% 0;background:#f2b8d0;opacity:.6;animation:caer 16s linear infinite}
 @keyframes caer{to{transform:translate(40px,105svh) rotate(420deg)}}
 @media (prefers-reduced-motion:reduce){.petalo{display:none}}
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity 1.8s;background:radial-gradient(ellipse at 50% 100%,#d9628f55,transparent 70%),radial-gradient(ellipse at 50% 0,#7a5cc855,transparent 65%)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity 1.8s;background:radial-gradient(ellipse at 50% 100%,#6fa8ff55,transparent 70%),radial-gradient(ellipse at 50% 0,#8f7ae055,transparent 65%)}
 body.familia::after{opacity:1}
 body{isolation:auto;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
 <main>
-<header><i class="petalo" aria-hidden="true" style="left:8%;animation-delay:-1s"></i><i class="petalo" aria-hidden="true" style="left:27%;animation-delay:-7s"></i><i class="petalo" aria-hidden="true" style="left:52%;animation-delay:-4s"></i><i class="petalo" aria-hidden="true" style="left:73%;animation-delay:-10s"></i><i class="petalo" aria-hidden="true" style="left:90%;animation-delay:-13s"></i><div class="flor">仲間</div><h1>Gracias por formar parte de Nakama</h1><p>Este es el Jardín de Historias. Antes de ponerte a charlar, date una vuelta.</p><p class="baja">Toca la pantalla y la luciérnaga irá a alumbrarte.<br>Desliza para entrar</p></header>
-<section><i class="farol" aria-hidden="true"></i><h2>Reglas del jardín</h2><p class="sub">Un servidor SFW, apto para todas las edades.</p><ol start="1"><li><b>Respeto:</b> no se permiten insultos, acoso, amenazas ni discriminación por origen, género, orientación, religión o cualquier otra característica personal.</li><li><b>Contenido apto para todos:</b> queda prohibido el contenido sexual, gore, violencia explícita o cualquier material no apto para menores, incluidos avatares, nombres, estados y enlaces.</li><li><b>Spoilers:</b> los spoilers de manga y anime deben ir ocultos con el formato de spoiler o en sus canales correspondientes. No reveles finales sin aviso previo.</li><li><b>Uso de canales:</b> cada canal tiene un tema específico. Evita el spam, la autopromoción no autorizada y los mensajes repetitivos.</li></ol></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Y para terminar</h2><p class="sub">Incumplirlas puede derivar en advertencias, silencios o expulsión.</p><ol start="5"><li><b>Piratería y enlaces:</b> no se permite compartir enlaces a contenido pirata ni a sitios con malware.</li><li><b>Staff:</b> sigue las indicaciones del equipo de moderación. Si tienes un problema o una queja, abre un ticket en el canal de soporte.</li><li><b>Cuentas y bots:</b> no se permite usar cuentas personales para automatizar acciones (selfbots), hacer trampas para conseguir roles ni meter bots sin permiso.</li></ol></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Por dónde andar</h2><dl><div><dt>Santuario</dt><dd>El punto de partida del servidor.</dd></div><div><dt>Taberna Nakama</dt><dd>Para charlar y conocer gente.</dd></div><div><dt>Manga y anime</dt><dd>Lo que estás leyendo y viendo.</dd></div><div><dt>Arte y dibujos</dt><dd>Para compartir lo que creas.</dd></div><div><dt>Voz</dt><dd>Para hablar en vivo.</dd></div></dl></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Cómo florecer</h2><p class="sub">Charla y participa para ganar XP. Cuenta un mensaje por minuto.</p><dl><div><dt>❀ Active, nivel 3</dt><dd>Tu primer paso en el jardín. Desbloquea enviar imágenes, videos, GIFs y enlaces en los canales.</dd></div><div><dt>✿ Regular, nivel 10</dt><dd>Para quienes ya son parte habitual del chat. Desbloquea stickers y emojis externos.</dd></div><div><dt>☾ Veteran, nivel 25</dt><dd>Reconocimiento a la constancia. Desbloquea color destacado en la lista de miembros, prioridad de voz, crear hilos en los canales de charla y el canal de sugerencias.</dd></div></dl></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Lo más alto</h2><dl><div><dt>✧ Elite, nivel 35</dt><dd>Para quienes habitan el jardín. Desbloquea cambiar tu apodo para incluir “Elite” o el que desees, color personalizado y un canal exclusivo para charlar y compartir proyectos.</dd></div><div><dt>✦ Legend, nivel 50</dt><dd>El rango más exclusivo. Desbloquea participación y voto en las decisiones del consejo del server, y un canal compartido con el staff.</dd></div></dl><p class="fin">Con /rank ves tu nivel.</p></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Rincones para descubrir</h2><dl><div><dt>Viajera</dt><dd>¿No sabes qué leer o ver? Pregunta aquí y pide recomendaciones.</dd></div><div><dt>Escritura</dt><dd>Para las historias que salen de ti.</dd></div><div><dt>Cosplay</dt><dd>Para mostrar en qué personaje te convertiste, o quieres convertirte.</dd></div></dl></section>
+<header><i class="petalo" aria-hidden="true" style="left:8%;animation-delay:-1s"></i><i class="petalo" aria-hidden="true" style="left:27%;animation-delay:-7s"></i><i class="petalo" aria-hidden="true" style="left:52%;animation-delay:-4s"></i><i class="petalo" aria-hidden="true" style="left:73%;animation-delay:-10s"></i><i class="petalo" aria-hidden="true" style="left:90%;animation-delay:-13s"></i><div class="flor">仲間</div><h1>Gracias por formar parte de Nakama</h1><p>Este es el santuario. Antes de ponerte a charlar, date una vuelta.</p><p class="baja">Toca la pantalla y la luciérnaga irá a alumbrarte.<br>Desliza para entrar</p></header>
+<section><i class="farol" aria-hidden="true"></i><h2>Leyes del santuario</h2><p class="sub">Un servidor SFW, apto para todas las edades.</p><ol start="1"><li><b>Respeto:</b> no se permiten insultos, acoso, amenazas ni discriminación por origen, género, orientación, religión o cualquier otra característica personal.</li><li><b>Contenido apto para todos:</b> queda prohibido el contenido sexual, gore, violencia explícita o cualquier material no apto para menores, incluidos avatares, nombres, estados y enlaces.</li><li><b>Spoilers:</b> los spoilers de manga y anime deben ir ocultos con el formato de spoiler o en sus canales correspondientes. No reveles finales sin aviso previo.</li><li><b>Uso de canales:</b> cada canal tiene un tema específico. Evita el spam, la autopromoción no autorizada y los mensajes repetitivos.</li></ol></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Y para terminar</h2><p class="sub">Incumplirlas puede derivar en advertencias, silencios o expulsión.</p><ol start="5"><li><b>Piratería y enlaces:</b> no se permite compartir enlaces a contenido pirata ni a sitios con malware.</li><li><b>Staff:</b> sigue las indicaciones del equipo de moderación. Si tienes un problema o una queja, abre un ticket en gremio-de-ayuda.</li><li><b>Cuentas y bots:</b> no se permite usar cuentas personales para automatizar acciones (selfbots), hacer trampas para conseguir roles ni meter bots sin permiso.</li></ol></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Por dónde andar</h2><dl><div><dt>El santuario</dt><dd>El punto de partida del servidor.</dd></div><div><dt>Tierras del norte</dt><dd>Para charlar y conocer gente.</dd></div><div><dt>Grimorios</dt><dd>Lo que estás leyendo y viendo.</dd></div><div><dt>Taller de Flamme</dt><dd>Para compartir lo que creas.</dd></div><div><dt>Descanso en la fogata</dt><dd>Para hablar en vivo.</dd></div></dl></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Cómo florecer</h2><p class="sub">Charla y participa para ganar XP. Cuenta un mensaje por minuto.</p><dl><div><dt>❀ Aprendiz, nivel 2</dt><dd>Tu primer paso en el viaje. Desbloquea enviar imágenes, videos, GIFs y enlaces en los canales.</dd></div><div><dt>✿ Viajero, nivel 10</dt><dd>Para quienes ya son parte habitual del chat. Desbloquea stickers y emojis externos.</dd></div><div><dt>☾ Mago de Tercera, nivel 25</dt><dd>Reconocimiento a la constancia. Desbloquea color destacado en la lista de miembros, prioridad de voz, crear hilos en los canales de charla y el canal de sugerencias.</dd></div></dl></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Lo más alto</h2><dl><div><dt>✧ Mago de Segunda, nivel 35</dt><dd>Para quienes han recorrido gran parte del viaje. Desbloquea cambiar tu apodo libremente, color personalizado y un canal exclusivo para charlar y compartir proyectos.</dd></div><div><dt>✦ Mago de Primera, nivel 50</dt><dd>El rango más exclusivo. Desbloquea participación y voto en las decisiones del consejo del server, y un canal compartido con el staff.</dd></div></dl><p class="fin">Con /rank ves tu nivel.</p></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Rincones para descubrir</h2><dl><div><dt>Habla con Frieren</dt><dd>Para conversar cuando quieras.</dd></div><div><dt>Escritura</dt><dd>Para las historias que salen de ti.</dd></div><div><dt>Cosplay</dt><dd>Para mostrar en qué personaje te convertiste, o quieres convertirte.</dd></div></dl></section>
 <section><i class="farol" aria-hidden="true"></i><h2>Cómo convivimos</h2><dl><div><dt>Saluda al llegar</dt><dd>Y si ves a alguien nuevo, hazle un lugarcito.</dd></div><div><dt>Opina con cariño</dt><dd>Se puede no coincidir sin pelear. Cada historia llega distinto a cada persona.</dd></div><div><dt>Cuida la sorpresa</dt><dd>Alguien todavía no llegó a ese capítulo.</dd></div></dl></section>
-<section><i class="farol" aria-hidden="true"></i><h2>Y ahora, en casa</h2><p class="adios">Nakama quiere decir compañeros, y eso queremos ser: una familia que se junta alrededor de las historias.</p><p class="adios">No hace falta que sepas todo ni que hables mucho. Llega como eres, cuenta qué estás leyendo, muestra lo que creas o solo quédate un rato.</p><p class="adios">Gracias por estar. El jardín es más lindo contigo.</p><div class="ritual"><p>Falta tu luz.</p><input id="apodo" maxlength="18" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="encender" type="button">Encender mi luz</button></div><p class="fin">✦ Que encuentres tu próxima historia ✦</p></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Galería del santuario</h2><p class="sub">Dibujos de nuestros nakamas. Deslizá para verlos.</p><div id="galeria"><p class="vacia">Las paredes esperan los primeros dibujos.</p></div></section>
+<section><i class="farol" aria-hidden="true"></i><h2>Y ahora, en casa</h2><p class="adios">Nakama quiere decir compañeros, y eso queremos ser: una familia que se junta alrededor de las historias.</p><p class="adios">No hace falta que sepas todo ni que hables mucho. Llega como eres, cuenta qué estás leyendo, muestra lo que creas o solo quédate un rato.</p><p class="adios">Gracias por estar. El viaje es más lindo contigo.</p><div class="ritual"><p>Falta tu luz.</p><input id="apodo" maxlength="18" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off"><button id="encender" type="button">Encender mi luz</button></div><p class="fin">✦ Que encuentres tu próxima historia ✦</p></section>
 </main>
 <div class="halo" aria-hidden="true"></div>
 <canvas aria-hidden="true"></canvas>
@@ -68,7 +69,7 @@ body{isolation:auto;-webkit-tap-highlight-color:transparent}
 const lienzo=document.querySelector("canvas"),g=lienzo.getContext("2d"),halo=document.querySelector(".halo"),quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const brillo=document.createElement("canvas");brillo.width=brillo.height=64;
 const b=brillo.getContext("2d"),gr=b.createRadialGradient(32,32,0,32,32,32);
-gr.addColorStop(0,"rgba(255,235,190,1)");gr.addColorStop(.2,"rgba(255,200,110,.8)");gr.addColorStop(1,"rgba(255,184,77,0)");
+gr.addColorStop(0,"rgba(230,255,250,1)");gr.addColorStop(.2,"rgba(127,240,220,.8)");gr.addColorStop(1,"rgba(127,240,220,0)");
 b.fillStyle=gr;b.fillRect(0,0,64,64);
 let w=0,h=0,ruta=[],textos=[],secciones=[],yd=0,antes=0;
 function medir(){
@@ -80,7 +81,7 @@ function medir(){
   textos=[...document.querySelectorAll("section li,section dt,section dd,section p")].map(e=>{const q=e.getBoundingClientRect();return{e,y:(q.top+q.bottom)/2+scrollY}});
 }
 const bicho=document.createElement("canvas");bicho.width=bicho.height=96;
-const c2=bicho.getContext("2d");c2.shadowColor="#ffb84d";c2.shadowBlur=32;c2.fillStyle="#ffd58a";c2.beginPath();c2.arc(48,48,10,0,7);c2.fill();c2.fill();
+const c2=bicho.getContext("2d");c2.shadowColor="#7ff0dc";c2.shadowBlur=32;c2.fillStyle="#b8fff0";c2.beginPath();c2.arc(48,48,10,0,7);c2.fill();c2.fill();
 let previo=scrollY,vx=0,vy=0,fx=0,fy=0,suave=1,largo=null,chispas=[],px=0,py=0;
 const tramo=(i)=>Math.hypot(ruta[i][1]-ruta[i-1][1],ruta[i][0]-ruta[i-1][0]);
 function largoEn(v){let l=0;for(let i=1;i<ruta.length;i++){if(ruta[i][0]>=v)return l+tramo(i)*Math.max(0,(v-ruta[i-1][0])/(ruta[i][0]-ruta[i-1][0]||1));l+=tramo(i)}return l}
@@ -109,7 +110,7 @@ function cuadro(ahora){
   if(!quieto){
     for(const t of [.25,.5,.75,1])chispas.push({x:px+(x-px)*t,y:py+(y+0-py)*t,dx:(Math.random()-.5)*.6,dy:(Math.random()-.4)*.6,v:1});
     chispas=chispas.filter(c=>(c.v-=.03*k)>0);
-    for(const c of chispas){c.x+=c.dx;c.y+=c.dy;g.fillStyle=`rgba(255,184,77,${c.v*.45*suave})`;g.beginPath();g.arc(c.x,c.y,c.v*2.5,0,7);g.fill()}
+    for(const c of chispas){c.x+=c.dx;c.y+=c.dy;g.fillStyle=`rgba(127,240,220,${c.v*.45*suave})`;g.beginPath();g.arc(c.x,c.y,c.v*2.5,0,7);g.fill()}
     const posada=quietud&&ahora>=hastaToque&&Math.hypot(mx-x,my-y)<8;
     const aleteo=Math.sin(t*(posada?3:30));
     g.globalAlpha=.55*suave;g.fillStyle="#cfd8ff";
@@ -140,7 +141,7 @@ addEventListener("scroll",activo,{passive:true});addEventListener("touchstart",a
 let estallido=[],bx=0,by=0;
 addEventListener("pointerdown",e=>{bx=e.clientX;by=e.clientY});
 addEventListener("pointerup",e=>{if(Math.hypot(e.clientX-bx,e.clientY-by)>12)return;activo();tx=e.clientX;ty=e.clientY;hastaToque=ultimo+5000;
-  for(let i=0;i<28;i++){const a=i*.45,f=2+(i%4);estallido.push({x:tx,y:ty,dx:Math.cos(a)*f,dy:Math.sin(a)*f,v:1,c:["#ffd58a","#e0472f","#f6ead2"][i%3]})}});
+  for(let i=0;i<28;i++){const a=i*.45,f=2+(i%4);estallido.push({x:tx,y:ty,dx:Math.cos(a)*f,dy:Math.sin(a)*f,v:1,c:["#b8fff0","#8ff5e2","#effcff"][i%3]})}});
 addEventListener("resize",()=>{if(w!==lienzo.clientWidth||h!==lienzo.clientHeight)medir()});addEventListener("load",medir);document.fonts.ready.then(medir);
 medir();requestAnimationFrame(cuadro);
 </script>
@@ -152,22 +153,22 @@ canvas{height:100lvh}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme="dark"]{--bg:#26090f;--bg2:#26090f;--ink:#f6ead2;--soft:#dfc6ae;--line:#e0b45838;--glow:#e6bc62}
-html{background:#0b0203 radial-gradient(ellipse at 50% 40%,#270810,#0b0203 75%) fixed}
+:root,:root[data-theme="dark"]{--bg:#06182a;--bg2:#06182a;--ink:#effcff;--soft:#b8d4df;--line:#7ff0dc38;--glow:#9ff0e0}
+html{background:#030b16 radial-gradient(ellipse at 50% 40%,#0e3350,#030b16 75%) fixed}
 body{background:transparent}
 h1,h2,dt,li::marker,.fin,.baja{font-family:"Shippori Mincho",Georgia,serif}
 h2{font-size:1.9rem;font-weight:800}
 h1{font-size:2.45rem}
-h2::after{content:"";display:block;width:4rem;height:2px;margin:.6rem auto 0;background:linear-gradient(90deg,transparent,#c8322b 25% 75%,transparent)}
+h2::after{content:"";display:block;width:4rem;height:2px;margin:.6rem auto 0;background:linear-gradient(90deg,transparent,#4fbfb4 25% 75%,transparent)}
 header,section{position:relative}
 header>*{position:relative}
-header::before{content:"";position:absolute;left:50%;top:14%;width:15rem;height:15rem;margin-left:-7.5rem;border-radius:50%;background:radial-gradient(circle,#a3201ccc,#8c1c2266 60%,transparent 71%)}
-section::after{content:"物語の庭";position:absolute;top:3rem;right:-1.4rem;writing-mode:vertical-rl;font:500 .75rem "Shippori Mincho",serif;letter-spacing:.35em;color:#e6bc6270}
-.flor{align-self:center;writing-mode:vertical-rl;background:#a3201c;color:#f6ead2;font:800 1.7rem/1 "Shippori Mincho",serif;padding:.65rem .55rem;border-radius:5px;box-shadow:0 0 0 1px #e6bc62,0 0 30px #c8322b88;text-shadow:none}
-.farol,.on .farol{width:28px;height:28px;border:0;border-top:5px solid #c99a45;border-bottom:5px solid #c99a45;border-radius:45%;background:repeating-linear-gradient(#5c141b 0 5px,#4a1016 5px 6px)}
-.on .farol{background:repeating-linear-gradient(#e0472f 0 5px,#b22a22 5px 6px);box-shadow:0 0 26px 8px #e4572e66,0 0 80px 35px #c8322b33}
-li,dl div{border-top:0;border-left:2px solid #c8322b;background:#f6ead20b;border-radius:0 8px 8px 0;padding:.7rem .9rem;margin-bottom:.55rem}
-.petalo{background:#e58a9a}
+header::before{content:"";position:absolute;left:50%;top:14%;width:15rem;height:15rem;margin-left:-7.5rem;border-radius:50%;background:radial-gradient(circle,#1f6f78cc,#174f6666 60%,transparent 71%)}
+section::after{content:"物語の庭";position:absolute;top:3rem;right:-1.4rem;writing-mode:vertical-rl;font:500 .75rem "Shippori Mincho",serif;letter-spacing:.35em;color:#9ff0e070}
+.flor{align-self:center;writing-mode:vertical-rl;background:#1f6f78;color:#effcff;font:800 1.7rem/1 "Shippori Mincho",serif;padding:.65rem .55rem;border-radius:5px;box-shadow:0 0 0 1px #9ff0e0,0 0 30px #4fbfb488;text-shadow:none}
+.farol,.on .farol{width:28px;height:28px;border:0;border-top:5px solid #7fc9c0;border-bottom:5px solid #7fc9c0;border-radius:45%;background:repeating-linear-gradient(#123a4a 0 5px,#0f3040 5px 6px)}
+.on .farol{background:repeating-linear-gradient(#8ff5e2 0 5px,#4fc9bb 5px 6px);box-shadow:0 0 26px 8px #4fd8c866,0 0 80px 35px #4fbfb433}
+li,dl div{border-top:0;border-left:2px solid #4fbfb4;background:#effcff0b;border-radius:0 8px 8px 0;padding:.7rem .9rem;margin-bottom:.55rem}
+.petalo{background:#9fc4ff}
 </style>
 <style>
 main{padding:0 1.5rem}
@@ -179,7 +180,7 @@ dt{font-size:1.1rem}
 section::after{right:-1.1rem;top:1.5rem}
 </style>
 <style>
-body::after{background:radial-gradient(ellipse at 50% 100%,#c8322b55,transparent 70%),radial-gradient(ellipse at 50% 0,#e6bc6238,transparent 65%)}
+body::after{background:radial-gradient(ellipse at 50% 100%,#4fbfb455,transparent 70%),radial-gradient(ellipse at 50% 0,#9ff0e038,transparent 65%)}
 </style>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div id="bienvenida" role="status"></div>
@@ -187,12 +188,12 @@ body::after{background:radial-gradient(ellipse at 50% 100%,#c8322b55,transparent
 .ritual{text-align:center;margin-top:1rem}
 .ritual p{margin:0 0 .5rem;color:var(--glow);font:800 1.2rem "Shippori Mincho",serif}
 .ritual input,.ritual button{display:block;box-sizing:border-box;width:13rem;margin:.5rem auto;padding:.65rem;border-radius:999px;font:700 16px "Nunito Sans",sans-serif;text-align:center}
-.ritual input{background:#f6ead214;border:1px solid #e6bc6277;color:var(--ink)}
-.ritual button{background:#a3201c;border:1px solid #e6bc62;color:#f6ead2;box-shadow:0 0 24px #c8322b88}
+.ritual input{background:#effcff14;border:1px solid #9ff0e077;color:var(--ink)}
+.ritual button{background:#1f6f78;border:1px solid #9ff0e0;color:#effcff;box-shadow:0 0 24px #4fbfb488}
 #cielo{z-index:5;height:100%}
-#bienvenida{position:fixed;left:1rem;right:1rem;top:58%;z-index:6;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.5s;font:500 1.05rem/1.6 "Shippori Mincho",serif;letter-spacing:.28em;color:#f6ead2;text-shadow:0 0 14px #e4572e}
-#bienvenida b{display:block;font-weight:800;font-size:2.4rem;line-height:1.3;letter-spacing:.14em;color:#ffe0a0;text-shadow:0 0 6px #e6bc62,0 0 28px #e4572e}
-#bienvenida hr{width:0;height:1px;border:0;margin:.7rem auto;background:linear-gradient(90deg,transparent,#e6bc62,transparent);animation:trazo 1.4s .5s ease-out forwards}
+#bienvenida{position:fixed;left:1rem;right:1rem;top:58%;z-index:6;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.5s;font:500 1.05rem/1.6 "Shippori Mincho",serif;letter-spacing:.28em;color:#effcff;text-shadow:0 0 14px #4fd8c8}
+#bienvenida b{display:block;font-weight:800;font-size:2.4rem;line-height:1.3;letter-spacing:.14em;color:#d8fff6;text-shadow:0 0 6px #9ff0e0,0 0 28px #4fd8c8}
+#bienvenida hr{width:0;height:1px;border:0;margin:.7rem auto;background:linear-gradient(90deg,transparent,#9ff0e0,transparent);animation:trazo 1.4s .5s ease-out forwards}
 #bienvenida hr:has(+div:empty){display:none}
 #bienvenida .pal{display:inline-block;white-space:nowrap}
 #bienvenida i{display:inline-block;font-style:normal;opacity:0;animation:tinta 1.1s cubic-bezier(.2,.7,.2,1) forwards}
@@ -232,6 +233,64 @@ boton.addEventListener("click",()=>{
   })(inicio);
 });
 })();
+</script>
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes giro{to{--a:360deg}}
+@keyframes destello{0%,70%{background-position:220% 0}100%{background-position:-120% 0}}
+li,dl div{--c:#7ff0dc;position:relative;overflow:hidden;border:0;border-radius:16px 4px 16px 4px;background:linear-gradient(135deg,#1a4a6638,#081a2c1f 70%)}
+li::after,dl div::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(#7ff0dc22,var(--c),#7ff0dc22 30%,#7ff0dc22 50%,var(--c) 75%,#7ff0dc22);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+li,dl div{box-shadow:0 0 14px -6px var(--c)}
+dt{font-family:Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--c)}
+dt::after{content:" ✦";font-size:.7em;opacity:.8}
+dl div.rango{padding-left:4.4rem;min-height:4.4rem}
+.rango::before{content:attr(data-n);position:absolute;left:.75rem;top:50%;width:2.8rem;height:2.8rem;margin-top:-1.4rem;display:grid;place-items:center;transform:rotate(45deg);border:1px solid var(--c);box-shadow:0 0 16px var(--c),inset 0 0 12px var(--c);font:700 1px Cinzel,serif;color:transparent}
+.gema{position:absolute;left:.75rem;top:50%;width:2.8rem;height:2.8rem;margin-top:-1.4rem;display:grid;place-items:center;font:700 1.15rem Cinzel,Georgia,serif;color:#fff;text-shadow:0 0 8px var(--c)}
+h2{font-family:Cinzel,"Shippori Mincho",serif;text-shadow:0 0 22px #7ff0dc88}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<script>
+document.querySelectorAll("dt").forEach(t=>{const m=t.textContent.match(/^\S+ (.+), nivel (\d+)/);if(!m)return;const d=t.parentElement,e=document.createElement("span");
+d.classList.add("rango");d.style.setProperty("--c",{2:"#cbd5e1",10:"#bfe3dc",25:"#7ff0dc",35:"#6fb8ff",50:"#f2cf7a"}[m[2]]);t.textContent=m[1];e.className="gema";e.textContent=m[2];e.setAttribute("aria-label","nivel "+m[2]);d.append(e)});
+</script>
+<style>
+#galeria{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem 0;scrollbar-width:none}
+#galeria figure{flex:0 0 82%;margin:0;scroll-snap-align:center;padding:.6rem;border:1.5px solid #7ff0dc66;border-radius:16px 4px 16px 4px;background:linear-gradient(135deg,#1a4a6638,#081a2c1f 70%);box-shadow:0 0 14px -6px #7ff0dc}
+#galeria img{display:block;width:100%;height:45vh;object-fit:contain}
+#galeria figcaption{text-align:center;margin-top:.5rem;color:var(--glow);font:700 1rem Cinzel,Georgia,serif}
+#galeria .vacia{width:100%;text-align:center;color:var(--soft)}
+</style>
+<script>
+(async()=>{
+  const caja=document.getElementById("galeria");
+  const nombres=await fetch("arte/nombres.txt",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>t.split("\n")).catch(()=>[]);
+  const probar=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+  for(let n=1;n<=100;n++){
+    let img=null;
+    for(const ext of ["jpg","jpeg","png","JPG","PNG"]){img=await probar(`arte/${n}.${ext}`);if(img)break}
+    if(!img)break;
+    if(n===1)caja.replaceChildren();
+    const f=document.createElement("figure"),c=document.createElement("figcaption");
+    c.textContent=(nombres[n-1]||"").trim();img.alt=c.textContent?"Dibujo de "+c.textContent:"Dibujo de un nakama";
+    f.append(img,c);caja.append(f);medir();
+  }
+})();
+</script>
+<canvas id="prado" aria-hidden="true"></canvas>
+<style>#prado{top:auto;bottom:0;height:110px;z-index:4}</style>
+<script>
+(()=>{const cv=document.getElementById("prado"),g=cv.getContext("2d");let w,f=[],abre=0;
+function medir(){const d=Math.min(2,devicePixelRatio||1),nw=innerWidth;cv.width=nw*d;cv.height=110*d;g.setTransform(d,0,0,d,0,0);
+if(nw!==w){w=nw;const n=Math.min(60,w/9|0);f=Array.from({length:n},(_,i)=>({x:(i+Math.random())/n*w,h:22+Math.random()*68,s:4+Math.random()*4,p:Math.random()*6,u:Math.random()*.9,c:["#6fa8ff","#8fd0ff","#7ff0dc","#c9c4ff"][i%4]}))}}
+addEventListener("resize",medir);medir();
+(function paso(t){t/=1000;g.clearRect(0,0,w,110);
+const meta=document.body.classList.contains("magia")?1:scrollY/(document.documentElement.scrollHeight-innerHeight||1);abre+=(meta-abre)*.04;
+for(const q of f){const k=Math.max(0,Math.min(1,(abre+.12-q.u)*5));if(!k)continue;const x=q.x+Math.sin(t*1.2+q.p)*4,y=110-q.h*k,s=q.s*k;
+g.globalAlpha=.8;g.strokeStyle="#2f8178";g.lineWidth=1.4;g.beginPath();g.moveTo(q.x,110);g.quadraticCurveTo(q.x,110-q.h*k/2,x,y);g.stroke();
+g.globalAlpha=.15;g.fillStyle=q.c;g.beginPath();g.arc(x,y,s*2.3,0,7);g.fill();g.globalAlpha=.95;
+for(let i=0;i<5;i++){const a=i*1.257+q.p;g.beginPath();g.ellipse(x+Math.cos(a)*s*.8,y+Math.sin(a)*s*.8,s*.85,s*.5,a,0,7);g.fill()}
+g.fillStyle="#fff6c8";g.beginPath();g.arc(x,y,s*.4,0,7);g.fill()}
+requestAnimationFrame(paso)})(0)})();
 </script>
 </body>
 </html>
